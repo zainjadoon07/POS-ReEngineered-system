@@ -26,7 +26,7 @@ def main():
             name = f"{md.stem}-{i}"
             src = OUT / f"{name}.mmd"
             src.write_text(match.group(1), encoding="utf-8")
-            cmd = [mmdc, "-i", str(src), "-o", str(OUT / f"{name}.png"), "-b", "white", "-s", "2"]
+            cmd = [mmdc, "-i", str(src), "-o", str(OUT / f"{name}.png"), "-b", "white", "-s", "2", "-w", "1400"]
             if config:
                 cmd += ["-p", config]
             subprocess.run(cmd, check=True)
