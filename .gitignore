@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+instance/
+*.db
+*.sqlite3
+
+# Legacy build output
+legacy/classes/
+legacy/data/
+legacy/out/
+
+# OS / editors
+Thumbs.db
+.DS_Store
+.vscode/
