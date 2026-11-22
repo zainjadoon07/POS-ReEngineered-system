@@ -15,5 +15,6 @@ legacy/out/
 # OS / editors
 Thumbs.db
 .DS_Store
-.vscode/
 node_modules/
+.claude/
+config.bat

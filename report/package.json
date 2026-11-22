@@ -3,7 +3,7 @@
   "private": true,
   "description": "Builds Technical-Report.docx from docs/*.md",
   "scripts": {
-    "build": "node build_report.js",
+    "build": "node init && node build_report.js",
     "slides": "node build_slides.js"
   },
   "dependencies": {
