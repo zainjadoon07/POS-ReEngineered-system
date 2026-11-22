@@ -23,22 +23,24 @@ Refactoring names come from Martin Fowler's catalog (*Refactoring*, 2nd ed.).
 
 | ID | Refactoring (Fowler name) | Smell fixed | Owner | Proof (test) |
 |---|---|---|---|---|
-| R-01 | Separate Domain from Presentation / Extract Class | CS-02, CS-05 | Member A | `test_checkout_matches_legacy` |
-| R-02 | Consolidate Duplicate Conditional Fragments | CS-05, BUG-07 | Member A | `test_points_are_capped_so_they_never_become_change` |
-| R-03 | Move Function (rules out of the GUI) | CS-04 | Member A | `test_parse_payment_*`, `test_discount_input_checks` |
-| R-04 | Replace Primitive with Object (money) | CS-12, BUG-05 | Member A | `test_money_is_exact_where_legacy_double_was_not` |
-| R-05 | Replace Magic Literal → Configuration | CS-06, CS-13 | Member B | `test_point_value_is_configurable` |
-| R-06 | Replace Conditional with Polymorphism (Strategy) | CS-06, CS-13 | Member B | `test_first_purchase_discount_only_for_new_members` |
-| R-07 | Replace Type Code / Sentinel with explicit field | CS-06, DS-01 | Member B | `test_new_member_first_sale_gets_first_purchase_discount_then_subsequent` |
-| R-08 | Replace Error Code with Exception | CS-07, BUG-04 | Member B | `test_discount_choice_matches_legacy`, `test_bad_input_shows_message_instead_of_crashing` |
-| R-09 | Extract Superclass → Repository | CS-01, CS-03 | Member C | `test_sample_data_counts`, all service tests |
-| R-10 | Replace hand wiring with Factory + Dependency Injection | CS-09, CS-14 | Member C | every test uses `create_app(TestConfig)` / `Services(session, …)` |
-| R-11 | Replace UI callbacks with Observer (Event Bus) | CS-01, BUG-02 | Member C | `test_low_stock_products_are_reported_after_sale`, `test_sale_completed_event_reaches_receipt_printer` |
-| R-12 | Remove Dead Code | CS-08 | Member C | `test_architecture.py` (no leftover prints) |
+| R-01 | Separate Domain from Presentation / Extract Class | CS-02, CS-05 | Zain Ul Abdin Jadoon | `test_checkout_matches_legacy` |
+| R-02 | Consolidate Duplicate Conditional Fragments | CS-05, BUG-07 | Zain Ul Abdin Jadoon | `test_points_are_capped_so_they_never_become_change` |
+| R-03 | Move Function (rules out of the GUI) | CS-04 | Shafiq Ullah | `test_parse_payment_*`, `test_discount_input_checks` |
+| R-04 | Replace Primitive with Object (money) | CS-12, BUG-05 | Zain Ul Abdin Jadoon | `test_money_is_exact_where_legacy_double_was_not` |
+| R-05 | Replace Magic Literal → Configuration | CS-06, CS-13 | Shafiq Ullah | `test_point_value_is_configurable` |
+| R-06 | Replace Conditional with Polymorphism (Strategy) | CS-06, CS-13 | Shafiq Ullah | `test_first_purchase_discount_only_for_new_members` |
+| R-07 | Replace Type Code / Sentinel with explicit field | CS-06, DS-01 | Shafiq Ullah | `test_new_member_first_sale_gets_first_purchase_discount_then_subsequent` |
+| R-08 | Replace Error Code with Exception | CS-07, BUG-04 | Shafiq Ullah | `test_discount_choice_matches_legacy`, `test_bad_input_shows_message_instead_of_crashing` |
+| R-09 | Extract Superclass → Repository | CS-01, CS-03 | Zain Ul Abdin Jadoon | `test_sample_data_counts`, all service tests |
+| R-10 | Replace hand wiring with Factory + Dependency Injection | CS-09, CS-14 | Zain Ul Abdin Jadoon | every test uses `create_app(TestConfig)` / `Services(session, …)` |
+| R-11 | Replace UI callbacks with Observer (Event Bus) | CS-01, BUG-02 | Zain Ul Abdin Jadoon | `test_low_stock_products_are_reported_after_sale`, `test_sale_completed_event_reaches_receipt_printer` |
+| R-12 | Remove Dead Code | CS-08 | Shafiq Ullah | `test_architecture.py` (no leftover prints) |
 
 ---
 
-## Member A – Checkout and money
+## Zain Ul Abdin Jadoon (22i-2463) – Checkout and money (R-01, R-02, R-04)
+
+> R-03 below is part of the checkout story but was done by Shafiq Ullah.
 
 ### R-01 Separate Domain from Presentation (Extract Class)
 
@@ -108,7 +110,7 @@ def max_redeemable(self, total, member_points) -> int:
 **Why:** One rule, one place. The wrong-units bug simply disappeared because
 there is no third copy any more.
 
-### R-03 Move Function (business rules out of the GUI)
+### R-03 Move Function (business rules out of the GUI) – *Shafiq Ullah*
 
 **Smell:** CS-04 – input rules only existed inside Swing dialogs.
 
@@ -177,7 +179,7 @@ tiny rounding error.
 
 ---
 
-## Member B – Discounts and members
+## Shafiq Ullah (22i-2556) – Discounts and members (R-05 … R-08)
 
 ### R-05 Replace Magic Literal with Configuration
 
@@ -330,7 +332,9 @@ half-saved data behind (rollback).
 
 ---
 
-## Member C – Data access and architecture
+## Zain Ul Abdin Jadoon – Data access and architecture (R-09, R-10, R-11)
+
+> R-12 at the end of this section was done by Shafiq Ullah.
 
 ### R-09 Extract Superclass → Repository
 
@@ -439,7 +443,7 @@ events.subscribe("stock_low", lambda product: log.warning("Low stock: %s ...", p
 **Why:** Services just announce what happened. They do not know who listens,
 so they cannot crash because a listener is missing.
 
-### R-12 Remove Dead Code
+### R-12 Remove Dead Code – *Shafiq Ullah*
 
 **Smell:** CS-08 – about 110 lines that never run.
 
