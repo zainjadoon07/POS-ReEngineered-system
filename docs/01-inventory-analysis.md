@@ -163,7 +163,7 @@ The arrows mean "uses". For example `ProductManager → CategoryManager` means
 ProductManager needs CategoryManager to work.
 
 ```mermaid
-graph TD
+graph LR
     APP[StoreApplication] --> SKM[StoreKeeperManager]
     APP --> CM[CategoryManager]
     APP --> VM[VendorManager]

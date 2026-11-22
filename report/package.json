@@ -1,0 +1,7 @@
+{
+  "name": "pos-reengineering-report",
+  "private": true,
+  "description": "Builds Technical-Report.docx from docs/*.md",
+  "scripts": { "build": "node build_report.js" },
+  "dependencies": { "docx": "9.0.2", "marked": "14.1.2" }
+}
