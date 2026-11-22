@@ -1,0 +1,19 @@
+Legacy data migration report
+============================
+
+Table             Read  Imported  Rejected  Fixed  Warning
+category             5         5         0      0        0
+vendor              20         4         0      1        0
+category_vendor     20        20         0      0        0
+product             10        10         0      0        0
+member              11        11         0      0        0
+discount             5         5         0      0        0
+store_keeper         2         2         0      1        0
+sale                 3         3         0      1        1
+sale_item            4         4         0      0        0
+
+Details:
+  [FIXED] vendor all files: 16 repeated vendor rows merged into 4 vendors (DS-03)
+  [FIXED] store_keeper all rows: 2 plain-text passwords replaced by salted hashes (DS-06)
+  [WARNING] sale transaction 3: member R64565FG4 has -1 points (never bought) but owns this sale; kept as new member, please review
+  [FIXED] sale all rows: price paid, discount, cash and points were never saved by legacy; sales marked is_migrated and unit price = current price
