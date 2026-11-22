@@ -14,7 +14,7 @@ from app.domain.money import format_dollar
 
 def receipt_text(sale, breakdown, point_value, dollars_per_point, member=None) -> str:
     row = "{:<6.6} {:<7.7} {:<30.30} {:<10.10}"
-    total_row = "{:<30.30} {:<10.10}"
+    total_row = "{:<30.30} {:<14.14}"  # legacy used 10, which cut 12-char member IDs
     out = [f"********* Transaction ID: {sale.id} **************",
            f"Issue Date: {sale.sold_at:%m/%d/%Y %H:%M:%S}", "",
            row.format("Qty", "ID", "Description", "Unit Price")]

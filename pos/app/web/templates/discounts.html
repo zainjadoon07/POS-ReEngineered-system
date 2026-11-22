@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf, field %}
+{% block title %}Discounts · Souvenir Store POS{% endblock %}
+{% block content %}
+<h1>Discounts</h1>
+<section class="card">
+  <table>
+    <thead><tr><th>Code</th><th>Description</th><th>Start date</th><th>Period (days)</th>
+      <th class="num">Percent</th><th>For</th><th>Active today?</th></tr></thead>
+    <tbody>
+    {% for d, active in rows %}
+      <tr><td>{{ d.code }}</td><td>{{ d.description }}</td>
+        <td>{{ d.start_date or 'ALWAYS' }}</td><td>{{ d.period_days if d.period_days is not none else 'ALWAYS' }}</td>
+        <td class="num">{{ d.percent }}%</td><td>{{ 'Members' if d.members_only else 'All' }}</td>
+        <td>{{ 'Yes' if active else 'No' }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+<section class="card">
+  <h2>New discount</h2>
+  <form method="post" class="grid">
+    {{ csrf() }}
+    {{ field("code", "Code", form, required=True) }}
+    {{ field("description", "Description", form, required=True) }}
+    {{ field("start_date", "Start date", form, hint="YYYY-MM-DD, blank = always") }}
+    {{ field("period", "Period (days)", form, hint="blank = no end") }}
+    {{ field("percent", "Percent", form, required=True) }}
+    <label>For
+      <select name="applies_to">
+        <option value="M" {{ 'selected' if form.get('applies_to') == 'M' }}>Members only</option>
+        <option value="A" {{ 'selected' if form.get('applies_to') == 'A' }}>All customers</option>
+      </select>
+    </label>
+    <div class="actions"><button type="submit" class="primary">Add</button></div>
+  </form>
+</section>
+{% endblock %}

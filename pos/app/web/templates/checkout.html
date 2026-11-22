@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}Checkout · Souvenir Store POS{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<div class="split">
+  <section class="card">
+    <form method="post" action="{{ url_for('checkout.add_item') }}" class="inline">
+      {{ csrf() }}
+      <label>Product ID <input name="product_code" placeholder="e.g. CLO/1" autofocus required></label>
+      <label class="small">Quantity <input name="quantity" value="1" inputmode="numeric" maxlength="4" required></label>
+      <button type="submit" class="primary">Add item</button>
+    </form>
+    <table>
+      <thead><tr><th class="num">Qty</th><th>ID</th><th>Description</th><th class="num">Unit price</th><th class="num">Line total</th></tr></thead>
+      <tbody>
+      {% if quote and quote.lines %}
+        {% for line in quote.lines %}
+          <tr><td class="num">{{ line.quantity }}</td><td>{{ line.product.code }}</td><td>{{ line.product.description }}</td>
+            <td class="num">{{ line.product.unit_price|money }}</td><td class="num">{{ line.line_total|money }}</td></tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="5" class="muted">No items yet.</td></tr>
+      {% endif %}
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2>Customer</h2>
+    <form method="post" action="{{ url_for('checkout.set_member') }}" class="inline">
+      {{ csrf() }}
+      <label>Membership ID <input name="member_id" value="{{ cart.member_id or '' }}" placeholder="blank = public"></label>
+      <button type="submit">Set</button>
+    </form>
+    <p>Customer: <strong>{{ quote.member.name ~ ' (' ~ quote.member.id ~ ')' if quote and quote.member else 'PUBLIC' }}</strong></p>
+    <p class="total">Subtotal: <strong>{{ (quote.breakdown.subtotal if quote else 0)|money }}</strong></p>
+    <div class="actions">
+      <a class="button primary {{ 'disabled' if cart.is_empty() }}" href="{{ url_for('checkout.payment') }}"
+         {{ 'aria-disabled=true tabindex=-1' if cart.is_empty() }}>Proceed to payment</a>
+      <form method="post" action="{{ url_for('checkout.reset') }}">{{ csrf() }}<button type="submit">Reset</button></form>
+    </div>
+  </section>
+</div>
+{% endblock %}

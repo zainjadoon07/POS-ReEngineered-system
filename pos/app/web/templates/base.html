@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Souvenir Store POS{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if session.user %}
+<header class="topbar">
+  <div class="brand">Souvenir Store POS</div>
+  <nav>
+    {% set here = request.endpoint or '' %}
+    <a href="{{ url_for('checkout.cart') }}" class="{{ 'on' if here.startswith('checkout') }}">Checkout</a>
+    <a href="{{ url_for('catalog.categories') }}" class="{{ 'on' if here == 'catalog.categories' }}">Categories</a>
+    <a href="{{ url_for('members.members') }}" class="{{ 'on' if here.startswith('members') }}">Members</a>
+    <a href="{{ url_for('catalog.products') }}" class="{{ 'on' if here == 'catalog.products' }}">Products</a>
+    <a href="{{ url_for('inventory.inventory') }}" class="{{ 'on' if here.startswith('inventory') }}">Inventory</a>
+    <a href="{{ url_for('discounts.discounts') }}" class="{{ 'on' if here.startswith('discounts') }}">Discounts</a>
+    <a href="{{ url_for('reports.reports') }}" class="{{ 'on' if here.startswith('reports') }}">Reports</a>
+  </nav>
+  <form method="post" action="{{ url_for('auth.logout') }}" class="logout">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <span>{{ session.user }}</span> <button type="submit" class="link">Log out</button>
+  </form>
+</header>
+{% endif %}
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for kind, text in messages %}
+      <div class="flash {{ kind }}" role="{{ 'alert' if kind == 'error' else 'status' }}">{{ text }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

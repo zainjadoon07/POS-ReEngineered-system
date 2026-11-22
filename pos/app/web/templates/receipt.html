@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Receipt #{{ sale.id }} · Souvenir Store POS{% endblock %}
+{% block content %}
+<h1>Transaction completed</h1>
+{% if low_stock %}
+  <div class="flash warning" role="alert">
+    <strong>Alert! Product understock:</strong>
+    {% for code, qty in low_stock %}{{ code }} ({{ qty }} left){{ ', ' if not loop.last }}{% endfor %}
+  </div>
+{% endif %}
+<section class="card receipt">
+  <h2>Transaction ID: {{ sale.id }}</h2>
+  <p>Issue date: {{ sale.sold_at.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+  <table>
+    <thead><tr><th class="num">Qty</th><th>ID</th><th>Description</th><th class="num">Unit price</th></tr></thead>
+    <tbody>
+    {% for item in sale.items %}
+      <tr><td class="num">{{ item.quantity }}</td><td>{{ item.product.code }}</td>
+        <td>{{ item.product.description }}</td><td class="num">{{ item.unit_price|money }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if sale.is_migrated %}
+    <p class="muted">This sale was imported from the old system. Only items and subtotal were saved back then.</p>
+    <dl class="sums"><dt>Subtotal</dt><dd>{{ sale.subtotal|money }}</dd></dl>
+  {% else %}
+  <dl class="sums">
+    <dt>Subtotal</dt><dd>{{ sale.subtotal|money }}</dd>
+    <dt>Discount ({{ sale.discount_percent or 0 }}%)</dt><dd>{{ sale.discount_amount|money }}</dd>
+    {% if sale.member %}<dt>Redeemed value</dt><dd>{{ sale.redeem_value|money }}</dd>{% endif %}
+    <dt>Cash</dt><dd>{{ sale.amount_paid|money }}</dd>
+    <dt class="strong">Change</dt><dd class="strong">{{ sale.change_given|money }}</dd>
+    {% if sale.member %}
+      <dt>Redeemed (1 point = ${{ cfg.point_value }})</dt><dd>{{ sale.points_redeemed }}</dd>
+      <dt>Credited (${{ cfg.dollars_per_point }} = 1 point)</dt><dd>{{ sale.points_earned }}</dd>
+      <dt>Point balance</dt><dd>{{ sale.member.loyalty_points }}</dd>
+      <dt>Membership ID</dt><dd>{{ sale.member.id }}</dd>
+    {% endif %}
+  </dl>
+  {% endif %}
+  <div class="actions noprint">
+    <button type="button" onclick="window.print()">Print receipt</button>
+    <a class="button primary" href="{{ url_for('checkout.cart') }}">New sale</a>
+  </div>
+</section>
+{% endblock %}

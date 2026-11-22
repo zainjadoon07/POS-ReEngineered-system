@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf, field %}
+{% block title %}Products · Souvenir Store POS{% endblock %}
+{% block content %}
+<h1>Products</h1>
+<section class="card">
+  <h2>New product</h2>
+  <form method="post" class="grid">
+    {{ csrf() }}
+    <label>Category
+      <select name="category_id" required>
+        <option value="">Choose…</option>
+        {% for c in categories %}
+          <option value="{{ c.id }}" {{ 'selected' if form.get('category_id') == c.id }}>{{ c.id }} – {{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {{ field("name", "Name", form, required=True) }}
+    {{ field("description", "Description", form) }}
+    {{ field("quantity", "Quantity", form, required=True) }}
+    {{ field("price", "Price ($)", form, required=True) }}
+    {{ field("barcode", "Barcode", form, required=True) }}
+    {{ field("threshold", "Reorder threshold", form, required=True) }}
+    {{ field("order_quantity", "Order quantity", form, required=True) }}
+    <div class="actions"><button type="submit" class="primary">Add</button></div>
+  </form>
+</section>
+<section class="card">
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Description</th><th class="num">Qty</th><th class="num">Price</th>
+      <th>Barcode</th><th class="num">Threshold</th><th class="num">Order qty</th></tr></thead>
+    <tbody>
+    {% for p in products %}
+      <tr class="{{ 'low' if p.is_understocked }}"><td>{{ p.code }}</td><td>{{ p.name }}</td><td>{{ p.description }}</td>
+        <td class="num">{{ p.quantity }}</td><td class="num">{{ p.unit_price|money }}</td><td>{{ p.barcode }}</td>
+        <td class="num">{{ p.reorder_threshold }}</td><td class="num">{{ p.order_quantity }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% macro csrf() %}<input type="hidden" name="_csrf" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro field(name, label, form, type="text", hint=None, required=False) %}
+<label>{{ label }}{% if hint %} <small>{{ hint }}</small>{% endif %}
+  <input name="{{ name }}" type="{{ type }}" value="{{ form.get(name, '') }}" {{ 'required' if required }}>
+</label>
+{% endmacro %}

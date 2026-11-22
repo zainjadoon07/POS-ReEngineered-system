@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}Inventory · Souvenir Store POS{% endblock %}
+{% block content %}
+<h1>Low stock</h1>
+<p class="muted">Products whose quantity is at or below the reorder threshold.
+Tick the ones to reorder. The stock is added right away (same as the old system).</p>
+<section class="card">
+{% if products %}
+  <form method="post" action="{{ url_for('inventory.order') }}"
+        onsubmit="return confirm('Generate purchase order for the selected products?');">
+    {{ csrf() }}
+    <table>
+      <thead><tr><th></th><th>ID</th><th>Name</th><th class="num">Qty</th><th class="num">Threshold</th><th class="num">Order qty</th></tr></thead>
+      <tbody>
+      {% for p in products %}
+        <tr><td><input type="checkbox" name="product" value="{{ p.code }}" aria-label="Select {{ p.code }}"></td>
+          <td>{{ p.code }}</td><td>{{ p.name }}</td><td class="num">{{ p.quantity }}</td>
+          <td class="num">{{ p.reorder_threshold }}</td><td class="num">{{ p.order_quantity }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <div class="actions"><button type="submit" class="primary">Generate purchase order</button></div>
+  </form>
+{% else %}
+  <p>All products have enough stock.</p>
+{% endif %}
+</section>
+{% endblock %}

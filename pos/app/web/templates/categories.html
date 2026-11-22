@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf, field %}
+{% block title %}Categories · Souvenir Store POS{% endblock %}
+{% block content %}
+<h1>Categories</h1>
+<div class="split">
+  <section class="card">
+    <table>
+      <thead><tr><th>ID</th><th>Name</th></tr></thead>
+      <tbody>
+      {% for c in categories %}<tr><td>{{ c.id }}</td><td>{{ c.name }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2>New category</h2>
+    <form method="post">
+      {{ csrf() }}
+      {{ field("id", "Category ID", form, hint="3 letters, e.g. MUG", required=True) }}
+      {{ field("name", "Name", form, required=True) }}
+      <button type="submit" class="primary">Add</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

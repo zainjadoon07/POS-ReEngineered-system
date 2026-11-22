@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Reports · Souvenir Store POS{% endblock %}
+{% block content %}
+<h1>Reports</h1>
+<nav class="tabs">
+  {% for t in tabs %}
+    <a href="{{ url_for('reports.reports', tab=t) }}" class="{{ 'on' if t == tab }}">{{ t|capitalize }}</a>
+  {% endfor %}
+</nav>
+<section class="card">
+{% if tab == 'categories' %}
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Vendors</th></tr></thead>
+    <tbody>{% for c in rows %}
+      <tr><td>{{ c.id }}</td><td>{{ c.name }}</td><td>{{ c.vendors|map(attribute='name')|join(', ') }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+{% elif tab == 'products' %}
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Description</th><th class="num">Qty</th><th class="num">Price</th>
+      <th>Barcode</th><th class="num">Threshold</th><th class="num">Order qty</th></tr></thead>
+    <tbody>{% for p in rows %}
+      <tr><td>{{ p.code }}</td><td>{{ p.name }}</td><td>{{ p.description }}</td><td class="num">{{ p.quantity }}</td>
+        <td class="num">{{ p.unit_price|money }}</td><td>{{ p.barcode }}</td><td class="num">{{ p.reorder_threshold }}</td>
+        <td class="num">{{ p.order_quantity }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+{% elif tab == 'members' %}
+  <table>
+    <thead><tr><th>Name</th><th>Member ID</th><th class="num">Loyalty points</th></tr></thead>
+    <tbody>{% for m in rows %}
+      <tr><td>{{ m.name }}</td><td>{{ m.id }}</td><td class="num">{{ m.loyalty_points }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+{% else %}
+  <form method="get" class="inline">
+    <input type="hidden" name="tab" value="transactions">
+    <label>Start date <input type="date" name="start" value="{{ start }}"></label>
+    <label>End date <input type="date" name="end" value="{{ end }}"></label>
+    <button type="submit" class="primary">Get report</button>
+  </form>
+  <table>
+    <thead><tr><th>ID</th><th>Product ID</th><th>Product name</th><th>Description</th><th>Member ID</th>
+      <th class="num">Qty</th><th>Date</th><th></th></tr></thead>
+    <tbody>{% for item in rows %}
+      <tr><td>{{ item.sale.id }}</td><td>{{ item.product.code }}</td><td>{{ item.product.name }}</td>
+        <td>{{ item.product.description }}</td><td>{{ item.sale.customer_label }}</td>
+        <td class="num">{{ item.quantity }}</td><td>{{ item.sale.sold_at.strftime('%Y-%m-%d') }}</td>
+        <td><a href="{{ url_for('checkout.receipt', sale_id=item.sale.id) }}">Receipt</a></td></tr>
+    {% else %}
+      <tr><td colspan="8" class="muted">No sales in this date range.</td></tr>
+    {% endfor %}</tbody>
+  </table>
+{% endif %}
+</section>
+{% endblock %}

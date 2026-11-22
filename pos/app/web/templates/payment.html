@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}Payment · Souvenir Store POS{% endblock %}
+{% block content %}
+{% set b = quote.breakdown %}
+<h1>Payment details</h1>
+<section class="card narrow">
+  <dl class="sums">
+    <dt>Subtotal</dt><dd>{{ b.subtotal|money }}</dd>
+    <dt>Discount ({{ b.discount_percent }}%){% if quote.discount %} <small>{{ quote.discount.code }}</small>{% endif %}</dt>
+    <dd>{{ b.discount_amount|money }}</dd>
+    <dt class="strong">Total</dt><dd class="strong">{{ b.total|money }}</dd>
+    {% if quote.member %}
+      <dt>Redeemed points <small>(1 point = ${{ point_value }})</small></dt><dd>{{ b.points_redeemed }}</dd>
+      <dt>Redeem value</dt><dd>{{ b.redeem_value|money }}</dd>
+    {% endif %}
+    <dt>Amount paid</dt><dd>{{ b.amount_paid|money }}</dd>
+    <dt class="strong">{{ 'Change' if b.balance < 0 else 'Balance' }}</dt>
+    <dd class="strong">{{ (b.balance|abs)|money }}</dd>
+  </dl>
+
+  <form method="post" class="grid">
+    {{ csrf() }}
+    {% if quote.member %}
+      <label>Redeem points <small>you have {{ quote.member.loyalty_points }}, max {{ quote.max_points }}</small>
+        <input name="points" value="{{ points }}" inputmode="numeric"></label>
+    {% endif %}
+    <label>Cash from customer ($) <input name="amount_paid" value="{{ '%.2f'|format(paid) }}" inputmode="decimal" autofocus></label>
+    <div class="actions"><button type="submit">Update</button></div>
+  </form>
+
+  <div class="actions">
+    <a class="button" href="{{ url_for('checkout.cart') }}">Back</a>
+    <form method="post" action="{{ url_for('checkout.confirm') }}">
+      {{ csrf() }}
+      <button type="submit" class="primary" {{ 'disabled' if not b.is_fully_paid }}>Confirm</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,75 @@
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --text: #1d2330;
+  --muted: #5d6678;
+  --line: #dde1e8;
+  --accent: #1f5fbf;
+  --accent-text: #ffffff;
+  --ok-bg: #e5f4ea; --ok-text: #1d5b32;
+  --err-bg: #fbe7e7; --err-text: #8a1f1f;
+  --warn-bg: #fff4d6; --warn-text: #6b4c00;
+  --low: #fff8e6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c; --card: #1d2128; --text: #e7eaf0; --muted: #a3abba; --line: #333a45;
+    --accent: #6ea0ff; --accent-text: #0b1220;
+    --ok-bg: #173323; --ok-text: #a9e3bd; --err-bg: #3a1b1b; --err-text: #f3b4b4;
+    --warn-bg: #3a2f10; --warn-text: #f1d58a; --low: #2d2817;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { font-size: 1.5rem; margin: 8px 0 16px; }
+h2 { font-size: 1.1rem; margin: 0 0 12px; }
+
+.topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 10px 16px; background: var(--card); border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+.topbar nav a, .tabs a { padding: 6px 10px; border-radius: 6px; color: var(--text); text-decoration: none; }
+.topbar nav a.on, .tabs a.on { background: var(--accent); color: var(--accent-text); }
+.logout { display: flex; gap: 8px; align-items: center; color: var(--muted); }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; overflow-x: auto; }
+.card.narrow { max-width: 520px; }
+.split { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 800px) { .split { grid-template-columns: 1fr; } }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.low td { background: var(--low); }
+
+form.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 16px; }
+form.inline { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+label small, dt small { color: var(--muted); font-weight: normal; }
+label.small input { width: 90px; }
+input, select { font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; grid-column: 1 / -1; }
+.actions form { margin: 0; }
+
+button, .button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; text-decoration: none; display: inline-block; }
+button.primary, .button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+button:disabled, .button.disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }
+button.link { border: 0; background: none; color: var(--accent); padding: 0; }
+
+.flash { padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; }
+.flash.success { background: var(--ok-bg); color: var(--ok-text); }
+.flash.error { background: var(--err-bg); color: var(--err-text); }
+.flash.warning { background: var(--warn-bg); color: var(--warn-text); }
+.muted { color: var(--muted); }
+.total { font-size: 1.1rem; }
+
+dl.sums { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; margin: 0 0 12px; }
+dl.sums dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.strong { font-weight: 700; }
+
+@media print {
+  .topbar, .noprint, .flash { display: none; }
+  body, .card { background: #fff; color: #000; border: 0; }
+}

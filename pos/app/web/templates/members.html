@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf, field %}
+{% block title %}Members · Souvenir Store POS{% endblock %}
+{% block content %}
+<h1>Members</h1>
+<div class="split">
+  <section class="card">
+    <table>
+      <thead><tr><th>Name</th><th>Member ID</th><th class="num">Loyalty points</th><th>Bought before?</th></tr></thead>
+      <tbody>
+      {% for m in members %}
+        <tr><td>{{ m.name }}</td><td>{{ m.id }}</td><td class="num">{{ m.loyalty_points }}</td>
+            <td>{{ 'Yes' if m.has_purchased else 'No (new)' }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2>New member</h2>
+    <form method="post">
+      {{ csrf() }}
+      {{ field("id", "Member ID", form, required=True) }}
+      {{ field("name", "Name", form, required=True) }}
+      <button type="submit" class="primary">Add</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
