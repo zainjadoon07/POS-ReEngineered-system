@@ -116,7 +116,7 @@ in the config file:
 | CS-05 | **Same rule written 3 times** | Redeem limit in `ConfirmPaymentDialog`, `Transaction.setDiscount`, `TransactionManager.addTransaction` | The three versions are not the same (one has BUG-07). | Medium |
 | CS-06 | **Magic numbers and strings** | `-1`, `"ALWAYS"`, `"PUBLIC"`, `"MEMBER_FIRST"`, `"MEMBER_SUBSEQ"`, `"M"`/`"A"` | Meaning is hidden. Easy to type wrong. | Medium |
 | CS-07 | **Swallowed exceptions** | 16 × `e.printStackTrace()` | If a file cannot be saved, the user is never told. Data can be lost quietly. | High |
-| CS-08 | **Dead code** | `printer/*` (S20–S22), commented blocks in `Member`, `PublicCustomer`, `DiscountPanel`, unused `VendorManager` (S18) | Confuses readers. About 120 lines do nothing. | Low |
+| CS-08 | **Dead code** | `printer/*` (S20–S22), commented blocks in `Member`, `PublicCustomer`, `DiscountPanel`, unused `VendorManager` (S18) | Confuses readers. About 110 lines do nothing. | Low |
 | CS-09 | **God wiring class + hard-coded paths** | `StoreApplication` (S1) | Builds every object by hand with paths like `"data/Products.dat"`. Cannot change config or swap parts for testing. | Medium |
 | CS-10 | **Long methods** | `ConfirmPaymentDialog.getPaymentPanel` (~200 lines), `ReceiptDialog.getAdditionalInfo` (~140 lines) | Hard to read and test. Receipt layout is written twice (screen + text). | Medium |
 | CS-11 | **Two-step ID trick** | `requestedId` + `setId()` in Category, Member, Discount | Object is half-built until the manager calls `setId()`. Easy to forget. | Low |
